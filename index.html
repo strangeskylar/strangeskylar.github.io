@@ -1023,5 +1023,69 @@ if ('IntersectionObserver' in window &&
   });
 }
 </script>
+  <style>
+.project-coming-soon {
+  cursor: default;
+}
+
+.project-coming-soon:hover {
+  transform: none;
+  background: transparent;
+}
+
+.project-coming-soon .tile-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #82776a;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.project-coming-soon h3 {
+  font-style: italic;
+}
+
+.project-coming-soon .tile-link {
+  display: none;
+}
+</style>
+
+<script>
+(function () {
+  const isGerman =
+    document.documentElement.lang === 'de';
+
+  document.querySelectorAll('.project-tile')
+    .forEach((tile, index) => {
+
+      const link = tile.getAttribute('href');
+
+      if (!link || link === 'PASTE-LINK-HERE'
+          || link === '#') {
+
+        tile.classList.add('project-coming-soon');
+        tile.removeAttribute('href');
+        tile.removeAttribute('target');
+
+        tile.querySelector('.tile-image').textContent =
+          isGerman ? 'DEMNÄCHST' : 'COMING SOON';
+
+        tile.querySelector('.tile-category').textContent =
+          String(index + 1).padStart(2, '0') +
+          (isGerman ? ' / IN ARBEIT' : ' / IN PROGRESS');
+
+        tile.querySelector('h3').textContent =
+          isGerman ? 'Hier entsteht etwas.'
+                   : 'Watch this space.';
+
+        tile.querySelector('p').textContent =
+          isGerman ? 'Weitere Einblicke folgen in Kürze.'
+                   : 'More to share soon.';
+      }
+    });
+})();
+</script>
 </body>
 </html>
