@@ -117,6 +117,30 @@ section p {
   max-width: 650px;
 }
 
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-text p {
+  margin-bottom: 20px;
+}
+
+.about-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.about-text a {
+  color: #716b62;
+  text-underline-offset: 4px;
+}
+
 .project {
   border: 1px solid #ded9d0;
   padding: 25px;
@@ -136,6 +160,26 @@ footer {
   font-size: 12px;
   color: #82776a;
 }
+
+@media (max-width: 700px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-photo {
+    max-width: 350px;
+    margin: auto;
+  }
+
+  nav a {
+    margin-left: 10px;
+  }
+
+  section {
+    padding: 50px 25px;
+  }
+}
 </style>
 </head>
 
@@ -149,31 +193,65 @@ footer {
     <a href="#contact">Contact</a>
   </div>
 </nav>
-  
+
 <header class="hero">
-<p class="label">
-  <span style="color: #73967c;">●</span>
-  Open to new opportunities
-</p>
-  
+  <p class="label">
+    <span style="color: #73967c;">●</span>
+    Open to new opportunities
+  </p>
+
   <h1>Skylar<br><i>Strange.</i></h1>
 
   <p class="subtitle">
-    A curated collection of my work, collaborations, and professional experiences.
+    A curated collection of my work, collaborations,
+    and professional experiences.
   </p>
 
-  <a class="button" href="#about">
-    EXPLORE MY WORLD ↓
+  <a class="button" href="#projects">
+    EXPLORE MY WORK ↓
   </a>
 </header>
 
 <section id="about">
   <p class="label">01 / Introduction</p>
-  <h2>About me.</h2>
-  <p>
-    Hello, I'm Skylar. Welcome to my professional portfolio. 
-    This is a space where I showcase the projects, initiatives, and collaborations I've been part of throughout my professional journey. I'm currently open to new career opportunities and looking forward to bringing my skills, experience, and fresh perspectives to a new team. Feel free to connect with me on LinkedIn.
-  </p>
+
+  <div class="about-layout">
+
+    <div class="about-text">
+      <h2>About me.</h2>
+
+      <p>
+        Hello, I'm Skylar. Welcome to my professional portfolio.
+      </p>
+
+      <p>
+        This is a space where I showcase the projects,
+        initiatives, and collaborations I've been part of
+        throughout my professional journey.
+      </p>
+
+      <p>
+        I'm currently open to new career opportunities
+        and looking forward to bringing my skills,
+        experience, and fresh perspectives to a new team.
+      </p>
+
+      <p>
+        <a href="https://www.linkedin.com/in/skylar-strange/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Connect with me on LinkedIn ↗
+        </a>
+      </p>
+    </div>
+
+    <div>
+      <img src="portrait.jpg"
+           alt="Portrait of Skylar Strange"
+           class="about-photo">
+    </div>
+
+  </div>
 </section>
 
 <section id="projects">
