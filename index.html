@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 <html lang="en">
@@ -195,7 +194,21 @@ footer {
   }
 }
 </style>
-<link href="https://strangeskylar.github.io/" hreflang="en" rel="alternate"/><link href="https://strangeskylar.github.io/de.html" hreflang="de" rel="alternate"/><link href="https://strangeskylar.github.io/" hreflang="x-default" rel="alternate"/><style>.language-switch {display:inline-flex; gap:8px; margin-left:16px; padding-left:12px; border-left:1px solid #ded9d0;} nav .language-switch a {margin:0;} .language-switch a[aria-current="page"] {color:#282620; font-weight:bold; text-decoration:underline;} @media(max-width:700px){.language-switch{margin-left:0;}}</style></head>
+<link href="https://strangeskylar.github.io/" hreflang="en" rel="alternate"/><link href="https://strangeskylar.github.io/de.html" hreflang="de" rel="alternate"/><link href="https://strangeskylar.github.io/" hreflang="x-default" rel="alternate"/><style>.language-switch {display:inline-flex; gap:8px; margin-left:16px; padding-left:12px; border-left:1px solid #ded9d0;} nav .language-switch a {margin:0;} .language-switch a[aria-current="page"] {color:#282620; font-weight:bold; text-decoration:underline;} @media(max-width:700px){.language-switch{margin-left:0;}}</style><style>
+.expand-button[hidden] { display: none !important; }
+.mobile-contact-label { display: none; }
+@media (max-width: 700px) {
+  #expertise, nav a[href="#expertise"] { display: none !important; }
+  #projects .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #projects .project-tile { padding: 12px; min-width: 0; overflow-wrap: anywhere; }
+  #projects .project-tile h3 { font-size: 19px; }
+  #projects .tile-category { letter-spacing: 1px; }
+  #projects .tile-image { margin-bottom: 12px; }
+  #contact .desktop-contact-label { display: none; }
+  #contact .mobile-contact-label { display: block; }
+}
+</style>
+</head>
 <body>
 <nav>
 <a class="logo" href="https://strangeskylar.github.io/" style="font-family: Georgia, serif;
@@ -778,7 +791,7 @@ footer {
 </div>
 </section>
 <section id="contact">
-<p class="label">06 / Connection</p>
+<p class="label desktop-contact-label">06 / Connection</p><p class="label mobile-contact-label">05 / Connection</p>
 <h2>Let's connect.</h2>
 <p>Find me on LinkedIn and let's stay connected.</p>
 <a class="button" href="https://www.linkedin.com/in/skylar-strange/" rel="noopener noreferrer" target="_blank">
@@ -902,72 +915,36 @@ section {
 
 /* EXPANDABLE SECTIONS */
 
-function makeExpandable(sectionId, buttonText) {
-
+const mobileLayout = window.matchMedia('(max-width: 700px)');
+function makeExpandable(sectionId, selector, desktopCount, mobileCount, buttonText) {
   const section = document.getElementById(sectionId);
-
   if (!section) return;
-
-  const items = section.querySelectorAll(
-    '.timeline-item, .experience-item'
-  );
-
-  if (items.length <= 3) return;
-
+  const items = Array.from(section.querySelectorAll(selector));
+  if (!items.length) return;
   let expanded = false;
-
-  const extraItems = Array.from(items).slice(3);
-
-  extraItems.forEach(item => {
-    item.classList.add('timeline-hidden');
-  });
-
   const button = document.createElement('button');
-
   button.className = 'expand-button';
   button.type = 'button';
-  button.textContent = buttonText + ' ↓';
-  button.setAttribute('aria-expanded', 'false');
-
-  items[items.length - 1].after(button);
-
-  button.addEventListener('click', function() {
-
+  section.append(button);
+  function render() {
+    const count = mobileLayout.matches ? mobileCount : desktopCount;
+    const canExpand = items.length > count;
+    items.forEach((item, i) => item.classList.toggle('timeline-hidden', !expanded && i >= count));
+    button.hidden = !canExpand;
+    button.textContent = expanded ? 'SHOW LESS ↑' : buttonText + ' ↓';
+    button.setAttribute('aria-expanded', String(expanded || !canExpand));
+  }
+  button.addEventListener('click', () => {
     expanded = !expanded;
-
-    extraItems.forEach(item => {
-      item.classList.toggle(
-        'timeline-hidden', !expanded
-      );
-    });
-
-    button.textContent = expanded
-      ? 'SHOW LESS ↑'
-      : buttonText + ' ↓';
-
-    button.setAttribute(
-      'aria-expanded', String(expanded)
-    );
-
-    if (!expanded) {
-      items[2].scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
-    }
-
+    render();
+    if (!expanded) items[Math.min(items.length, mobileLayout.matches ? mobileCount : desktopCount)-1].scrollIntoView({block:'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   });
+  mobileLayout.addEventListener('change', () => { expanded = false; render(); });
+  render();
 }
-
-makeExpandable(
-  'experience',
-  'SHOW MORE EXPERIENCE'
-);
-
-makeExpandable(
-  'education',
-  'SHOW MORE EDUCATION'
-);
+makeExpandable('projects', '.project-tile', 999, 2, 'SEE MORE PROJECTS');
+makeExpandable('experience', '.timeline-item', 3, 2, 'SEE MORE EXPERIENCE');
+makeExpandable('education', '.timeline-item', 999, 1, 'SEE MORE EDUCATION');
 
 /* BACK TO TOP BUTTON */
 
