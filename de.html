@@ -208,7 +208,15 @@ footer {
   #contact .mobile-contact-label { display: block; }
 }
 </style>
-</head>
+<style>
+.credential-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:25px;}
+.credential-card {border:1px solid #ded9d0;padding:20px;overflow-wrap:anywhere;}
+.credential-card h3,.credential-details h3 {font:normal 23px/1.35 Georgia,serif;margin:10px 0;}
+.credential-card p,.credential-details li {font-size:14px;color:#716b62;}
+.credential-details {margin-top:24px;}
+.credential-details summary {cursor:pointer;color:#282620;padding:12px 0;}
+@media(max-width:700px){.credential-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.credential-card{padding:12px;}.credential-card h3{font-size:19px;}nav a[href="#certifications"]{display:none;}}
+</style></head>
 <body>
 <nav>
 <a class="logo" href="/de.html" style="font-family: Georgia, serif;
@@ -222,6 +230,7 @@ footer {
 <a href="#experience">Werdegang</a>
 <a href="#education">Studium</a>
 <a href="#expertise">Kompetenzen</a>
+<a href="#certifications">Zertifikate</a>
 <a href="#contact">Kontakt</a>
 <span class="language-switch"><a href="/" hreflang="en" lang="en">EN</a><a aria-current="page" href="/de.html" hreflang="de" lang="de">DE</a></span></div>
 </nav>
@@ -641,8 +650,9 @@ footer {
 </div>
 </div>
 </section>
+<section id="certifications"><p class="label desktop-contact-label">06 / Weiterbildung</p><p class="label mobile-contact-label">05 / Weiterbildung</p><h2>Zertifikate &amp; Weiterbildungen.</h2><p>Kontinuierliche Weiterbildung in Projektmanagement, künstlicher Intelligenz, Technologie und Führung.</p><div class="credential-grid"><article class="credential-card"><span class="timeline-company">APMG International</span><h3>AgilePM® Practitioner</h3><p>Juni 2023</p></article><article class="credential-card"><span class="timeline-company">OpenAI</span><h3>Applied AI Foundations</h3><p>Dez. 2026</p></article><article class="credential-card"><span class="timeline-company">OpenAI</span><h3>AI Foundations</h3><p>Dez. 2026</p></article><article class="credential-card"><span class="timeline-company">ESCP</span><h3>Generative AI in Business and in my Studies</h3><p>Dez. 2025</p></article><article class="credential-card"><span class="timeline-company">Crucial Learning</span><h3>Crucial Influence</h3><p>Juni 2025</p></article><article class="credential-card"><span class="timeline-company">Udemy</span><h3>SQL for Data Science with Google BigQuery</h3><p>März 2025</p></article></div><details class="credential-details"><summary>Weitere Nachweise</summary><h3>Projektmanagement & Agilität</h3><ul><li>AgilePM® Foundation — APMG International · Nov. 2022</li><li>Estimate and track work on a Jira board — Atlassian · Sept. 2024</li><li>Configure Jira boards to match your workflow — Atlassian · Sept. 2024</li><li>Managing your work in Jira Software — Atlassian · Okt. 2023</li><li>Basic Reporting in Jira — Atlassian · Feb. 2024</li><li>Beginner’s Guide to Agile in Jira Badge — Atlassian · Dez. 2023</li><li>Jira Fundamentals Badge — Atlassian · Okt. 2023</li></ul><h3>KI, Daten & Business-Analyse</h3><ul><li>Elements of AI — MinnaLearn · Aug. 2024</li><li>Introduction to Data Analysis using Microsoft Excel — Coursera · Juli 2024</li><li>Introduction to Microsoft Excel — Coursera · Juli 2024</li><li>Business Analysis &amp; Process Management — Coursera · Juli 2024</li></ul><h3>Führung & Zusammenarbeit</h3><ul><li>Redesign your workweek — Atlassian</li><li>Using Confluence for Documentation and Knowledge Based — Atlassian · Jan. 2024</li><li>Ideen verkaufen durch Storytelling — Coaching Change · Mai 2024</li><li>How to Build Strategic Guidance Badge — Atlassian · Jan. 2024</li><li>How to Shape Effective Teams Badge — Atlassian · Nov. 2023</li><li>Async Collaboration for Distributed Teams Badge — Atlassian · Nov. 2023</li><li>Confluence Fundamentals Badge — Atlassian · Okt. 2023</li><li>How to Run Effective Meetings Badge — Atlassian · Nov. 2023</li></ul><h3>Datenschutz & Sicherheit</h3><ul><li>Phishing - Basics 2024 — DataGuard · Feb. 2024</li><li>Data Protection - Basics 2024 — DataGuard · Feb. 2024</li></ul><h3>Sprachnachweise & Kursteilnahme</h3><ul><li>Zertifikat Deutsch – B1 — telc gGmbH · Dez. 2026</li><li>Teilnahmebestätigung – C1 — Goethe-Institut Niederlande · Juni 2021</li><li>Teilnahmebestätigung – B2 — Goethe-Institut Niederlande · Jan. 2020</li><li>BERLITZ Level 10A – CEF C1.1 Certificate — Berlitz Germany · März 2022</li></ul></details></section><section id="volunteering"><p class="label desktop-contact-label">07 / Soziales Engagement</p><p class="label mobile-contact-label">06 / Soziales Engagement</p><h2>Ehrenamt &amp; soziales Engagement.</h2><div class="timeline-item"><div class="timeline-date">2025 · Berlin</div><div><h3>Berliner Tafel</h3><p>Unterstützung bei der Zusammenstellung und Verpackung von Lebensmitteltüten für bedürftige Familien, die von der Organisation an lokale Ausgabestellen in Berlin geliefert wurden.</p></div></div><div class="timeline-item"><div class="timeline-date">2025 · Berlin</div><div><h3>For Everyone gUG</h3><p>Unterstützung bei der Strukturierung des Angebots und der internen Prozesse der Organisation.</p><p>Darüber hinaus Mitarbeit im Sozialcafé, einschließlich der Kaffeezubereitung und der Unterstützung von Workshopleitenden bei gemeinschaftlichen Aktivitäten.</p></div></div></section>
 <section id="contact">
-<p class="label desktop-contact-label">06 / Kontakt</p><p class="label mobile-contact-label">05 / Kontakt</p>
+<p class="label desktop-contact-label">08 / Kontakt</p><p class="label mobile-contact-label">07 / Kontakt</p>
 <h2>Kontakt aufnehmen.</h2>
 <p>Ich freue mich über eine Vernetzung auf LinkedIn.</p>
 <a class="button" href="https://www.linkedin.com/in/skylar-strange/" rel="noopener noreferrer" target="_blank">LINKEDIN ↗</a>
@@ -779,7 +789,8 @@ function makeExpandable(sectionId, selector, desktopCount, mobileCount, buttonTe
   const button = document.createElement('button');
   button.className = 'expand-button';
   button.type = 'button';
-  section.append(button);
+  const details = section.querySelector(".credential-details");
+  if (details) details.before(button); else section.append(button);
   function render() {
     const count = mobileLayout.matches ? mobileCount : desktopCount;
     const canExpand = items.length > count;
@@ -799,6 +810,8 @@ function makeExpandable(sectionId, selector, desktopCount, mobileCount, buttonTe
 makeExpandable('projects', '.project-tile', 999, 2, 'MEHR PROJEKTE');
 makeExpandable('experience', '.timeline-item', 3, 2, 'MEHR BERUFSERFAHRUNG');
 makeExpandable('education', '.timeline-item', 999, 1, 'MEHR ZUM STUDIUM');
+
+makeExpandable("certifications", ".credential-card", 6, 2, "MEHR ZERTIFIKATE");
 
 /* BACK TO TOP BUTTON */
 
